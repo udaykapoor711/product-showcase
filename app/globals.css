@@ -1208,8 +1208,8 @@ html.is-ready .hero-in {
   box-shadow: 0 0 14px var(--violet);
 }
 .faq {
-  max-width: 880px;
-  margin: 14vh 0 0 auto;
+  width: 100%;
+  margin: 14vh 0 0;
 }
 .faq-item {
   border-top: 1px solid rgb(14 11 11 / 0.15);
