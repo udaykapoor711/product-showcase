@@ -149,6 +149,7 @@ const LINKS = [
   ["Ritual", "#ritual"],
   ["Technology", "#technology"],
   ["Electrodes", "#electrodes"],
+  ["Treatments", "#treatments"],
   ["Questions", "#questions"],
 ] as const;
 

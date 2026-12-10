@@ -66,6 +66,18 @@ export const KEYFRAMES: Record<string, (c: KfCtx) => Keyframe> = {
     glow: 0.9,
   }),
 
+  // Face → hair → body: the electrode swaps with the active treatment.
+  treatments: ({ W, mobile, t }) => ({
+    x: mobile ? W * 0.3 : W * 0.46,
+    y: mobile ? 3.6 : -0.2,
+    scale: mobile ? 0.36 : 0.9,
+    rx: 0.14,
+    ry: 0.3 + t * 2,
+    rz: 0.24,
+    glow: 0.95,
+    electrode: t < 1 / 3 ? "mushroom" : t < 2 / 3 ? "comb" : "tbar",
+  }),
+
   guide: ({ W, mobile, t }) => ({
     x: mobile ? W * 0.5 : W * 0.38,
     y: mobile ? 3.5 : 0,

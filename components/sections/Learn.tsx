@@ -236,7 +236,92 @@ export function Attachments() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 3c · The ritual guide                                                */
+/* 3c · Treatments — face, hair, body                                   */
+/* ------------------------------------------------------------------ */
+
+const TREATMENTS = [
+  {
+    area: "Face",
+    electrode: "Mushroom",
+    benefits: ["Skin inflammation reduction", "Pores reduction and sebum secretion regulation", "Acne and post-acne reduction"],
+  },
+  {
+    area: "Hair",
+    electrode: "Comb",
+    benefits: ["New hair growth stimulation", "Hair strengthening and hair loss prevention", "Hair follicles strengthening"],
+  },
+  {
+    area: "Body",
+    title: "Body & skin",
+    electrode: "T-Bar",
+    benefits: ["Blood circulation normalization", "Immune system strengthening", "Varicose veins reduction", "Cellulite reduction"],
+  },
+];
+
+export function Treatments() {
+  const ref = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  useFrame(() => {
+    if (!ref.current) return;
+    const i = Math.min(TREATMENTS.length - 1, Math.floor(progressOf(ref.current) * TREATMENTS.length));
+    if (i !== activeRef.current) {
+      activeRef.current = i;
+      setActive(i);
+    }
+  });
+
+  const goTo = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const span = el.offsetHeight - innerHeight;
+    runtime.scrollTo(top + (span * (i + 0.5)) / TREATMENTS.length);
+  };
+
+  return (
+    <section ref={ref} id="treatments" data-scene="treatments" data-bg="plum" className="treat theme-dark">
+      <div className="sticky-screen">
+        <div className="treat-inner front">
+          <p className="micro opacity-60">Treatments</p>
+          <h2 className="treat-title font-display">
+            One wand. <em>Face, hair, body.</em>
+          </h2>
+          <div className="treat-nav" role="group" aria-label="Choose a treatment area">
+            {TREATMENTS.map((x, i) => (
+              <button key={x.area} aria-pressed={active === i} className={active === i ? "is-active" : ""} onClick={() => goTo(i)}>
+                {x.area}
+              </button>
+            ))}
+          </div>
+          <div className="treat-stack">
+            {TREATMENTS.map((x, i) => (
+              <article key={x.area} className={`treat-panel ${active === i ? "is-active" : ""}`}>
+                <div className="treat-head">
+                  <h3 className="font-display">{x.title ?? x.area} treatment</h3>
+                  <span className="micro">{x.electrode} electrode</span>
+                </div>
+                <ul>
+                  {x.benefits.map((b, j) => (
+                    <li key={b} style={{ ["--i" as string]: j }}>
+                      <span className="micro tabular-nums" aria-hidden="true">
+                        0{j + 1}
+                      </span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 3d · The ritual guide                                                */
 /* ------------------------------------------------------------------ */
 
 const GUIDE = [

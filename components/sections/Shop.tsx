@@ -439,6 +439,7 @@ export function Footer() {
             <li><a href="#ritual" onClick={(e) => (e.preventDefault(), runtime.scrollTo("#ritual"))}>The ritual</a></li>
             <li><a href="#technology" onClick={(e) => (e.preventDefault(), runtime.scrollTo("#technology"))}>Technology</a></li>
             <li><a href="#electrodes" onClick={(e) => (e.preventDefault(), runtime.scrollTo("#electrodes"))}>Electrodes</a></li>
+            <li><a href="#treatments" onClick={(e) => (e.preventDefault(), runtime.scrollTo("#treatments"))}>Treatments</a></li>
             <li><a href="#questions" onClick={(e) => (e.preventDefault(), runtime.scrollTo("#questions"))}>Questions</a></li>
           </ul>
           <ul className="footer-links">
